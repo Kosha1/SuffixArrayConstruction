@@ -1,0 +1,17 @@
+# Build trees. CMakePresets.json puts each configuration in build/<preset>/.
+/build/
+/build-*/
+compile_commands.json
+
+# Personal presets, by CMake convention: CMakePresets.json is shared and
+# tracked, CMakeUserPresets.json is yours and is not.
+/CMakeUserPresets.json
+
+# Corpus, derived prefixes, cached suffix arrays -- never committed.
+# The SHA-256 manifest (corpus.sha256) is tracked instead.
+/data/
+
+# Editor / tooling
+.cache/
+.vscode/
+*.swp

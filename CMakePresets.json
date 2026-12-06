@@ -1,0 +1,213 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "gcc",
+      "hidden": true,
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc",
+        "CMAKE_CXX_COMPILER": "g++"
+      }
+    },
+    {
+      "name": "clang",
+      "hidden": true,
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang",
+        "CMAKE_CXX_COMPILER": "clang++"
+      }
+    },
+    {
+      "name": "gcc-dbg",
+      "inherits": "gcc",
+      "displayName": "gcc, debug",
+      "description": "Unoptimized with debug info and assertions. Not for timings.",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "SAC_ASSERTS": "ON"
+      }
+    },
+    {
+      "name": "gcc-opt",
+      "inherits": "gcc",
+      "displayName": "gcc, optimized",
+      "description": "-O3 -DNDEBUG -march=native. The build to take timings from.",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "SAC_ASSERTS": "OFF"
+      }
+    },
+    {
+      "name": "gcc-opt-asserts",
+      "inherits": "gcc",
+      "displayName": "gcc, optimized with assertions",
+      "description": "-O3 with assert() live: for debugging at corpus scale, where a debug build is too slow.",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "SAC_ASSERTS": "ON"
+      }
+    },
+    {
+      "name": "clang-dbg",
+      "inherits": "clang",
+      "displayName": "clang, debug",
+      "description": "Unoptimized with debug info and assertions. Not for timings.",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "SAC_ASSERTS": "ON"
+      }
+    },
+    {
+      "name": "clang-opt",
+      "inherits": "clang",
+      "displayName": "clang, optimized",
+      "description": "-O3 -DNDEBUG -march=native. The build to take timings from.",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "SAC_ASSERTS": "OFF"
+      }
+    },
+    {
+      "name": "clang-opt-asserts",
+      "inherits": "clang",
+      "displayName": "clang, optimized with assertions",
+      "description": "-O3 with assert() live: for debugging at corpus scale, where a debug build is too slow.",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "SAC_ASSERTS": "ON"
+      }
+    },
+    {
+      "name": "gcc-prof",
+      "inherits": "gcc",
+      "displayName": "gcc, optimized with stage timers",
+      "description": "-O3 with SA-IS stage timers compiled in. Read stage shares from this, absolute times from the -opt preset.",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "SAC_ASSERTS": "OFF",
+        "SAC_PROFILE": "ON"
+      }
+    },
+    {
+      "name": "clang-prof",
+      "inherits": "clang",
+      "displayName": "clang, optimized with stage timers",
+      "description": "-O3 with SA-IS stage timers compiled in. Read stage shares from this, absolute times from the -opt preset.",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "SAC_ASSERTS": "OFF",
+        "SAC_PROFILE": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "gcc-dbg",
+      "configurePreset": "gcc-dbg",
+      "jobs": 8
+    },
+    {
+      "name": "gcc-opt",
+      "configurePreset": "gcc-opt",
+      "jobs": 8
+    },
+    {
+      "name": "gcc-opt-asserts",
+      "configurePreset": "gcc-opt-asserts",
+      "jobs": 8
+    },
+    {
+      "name": "clang-dbg",
+      "configurePreset": "clang-dbg",
+      "jobs": 8
+    },
+    {
+      "name": "clang-opt",
+      "configurePreset": "clang-opt",
+      "jobs": 8
+    },
+    {
+      "name": "clang-opt-asserts",
+      "configurePreset": "clang-opt-asserts",
+      "jobs": 8
+    },
+    {
+      "name": "gcc-prof",
+      "configurePreset": "gcc-prof",
+      "jobs": 8
+    },
+    {
+      "name": "clang-prof",
+      "configurePreset": "clang-prof",
+      "jobs": 8
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error"
+      }
+    },
+    {
+      "name": "gcc-dbg",
+      "inherits": "base",
+      "configurePreset": "gcc-dbg"
+    },
+    {
+      "name": "gcc-opt",
+      "inherits": "base",
+      "configurePreset": "gcc-opt"
+    },
+    {
+      "name": "gcc-opt-asserts",
+      "inherits": "base",
+      "configurePreset": "gcc-opt-asserts"
+    },
+    {
+      "name": "clang-dbg",
+      "inherits": "base",
+      "configurePreset": "clang-dbg"
+    },
+    {
+      "name": "clang-opt",
+      "inherits": "base",
+      "configurePreset": "clang-opt"
+    },
+    {
+      "name": "clang-opt-asserts",
+      "inherits": "base",
+      "configurePreset": "clang-opt-asserts"
+    },
+    {
+      "name": "gcc-prof",
+      "inherits": "base",
+      "configurePreset": "gcc-prof"
+    },
+    {
+      "name": "clang-prof",
+      "inherits": "base",
+      "configurePreset": "clang-prof"
+    }
+  ]
+}
